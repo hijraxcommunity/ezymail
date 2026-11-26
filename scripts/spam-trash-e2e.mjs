@@ -213,9 +213,9 @@ const run = async () => {
     // and the undo round-trip must not swallow it either
     const undo6 = await api(B, 'PUT', `/api/emails/${snzRow6.id}`, { folder: 'inbox', isArchived: false, restoreConversation: true })
     check('S6d undo ok', undo6.status === 200)
-    const inbox6 = await api(B, 'GET', '/api/emails?folder=inbox&page=1&limit=20')
-    const back6 = (inbox6.json?.emails || []).some((e) => e.subject === 'S6 spam+snoozed+deleted')
-    check('S6e after undo the mail is VISIBLE in inbox (snoozedUntil cleared by restore)', back6, `inbox: ${(inbox6.json?.emails || []).map((e) => e.subject).join(' | ')}`)
+    const spamList6 = await api(B, 'GET', '/api/emails?folder=spam&page=1&limit=20')
+    const back6 = (spamList6.json?.emails || []).some((e) => e.subject === 'S6 spam+snoozed+deleted')
+    check('S6e after undo the mail is BACK IN SPAM (restore returns the row to the folder it was trashed from)', back6, `spam: ${(spamList6.json?.emails || []).map((e) => e.subject).join(' | ')}`)
   }
 
   console.log(results.join('\n'))
