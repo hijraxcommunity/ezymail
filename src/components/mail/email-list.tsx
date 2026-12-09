@@ -567,7 +567,7 @@ export function EmailList() {
                 onClick={handleEmptySpam}
               >
                 <Trash2 className="w-3.5 h-3.5 mr-1.5" />
-                Delete all spam
+                Empty spam
               </Button>
             )}
           </div>
@@ -593,14 +593,15 @@ export function EmailList() {
               {isSearch ? searchTotal : displayEmails.length}
             </span>
           )}
-          {/* Empty Trash — same header pattern as Delete all spam, but behind
-              an explicit confirm: everything in this folder is already
-              deleted and Empty makes the removal permanent. */}
+          {/* Empty Trash (desktop) — stays in the title cluster on wide
+              screens; on mobile it moves to the right slot the refresh icon
+              held. Still behind an explicit confirm: everything in this
+              folder is already deleted and Empty makes the removal permanent. */}
           {currentFolder === 'trash' && !isLoading && displayEmails.length > 0 && (
             <Button
               variant="ghost"
               size="sm"
-              className="text-xs text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30 h-8 px-3 shrink-0"
+              className="text-xs text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30 h-8 px-3 shrink-0 hidden md:inline-flex"
               onClick={() => setShowEmptyTrashConfirm(true)}
             >
               <Trash2 className="w-3.5 h-3.5 mr-1.5" />
@@ -632,11 +633,25 @@ export function EmailList() {
             )
           })()}
         </div>
+        {/* Empty Trash (mobile) — right-side slot, exactly where the refresh
+            icon sat; the refresh icon itself is mobile-redundant because the
+            list already has pull-to-refresh. */}
+        {!isSearch && currentFolder === 'trash' && !isLoading && displayEmails.length > 0 && (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-xs text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30 h-8 px-3 shrink-0 md:hidden"
+            onClick={() => setShowEmptyTrashConfirm(true)}
+          >
+            <Trash2 className="w-3.5 h-3.5 mr-1.5" />
+            Empty trash
+          </Button>
+        )}
         {!isSearch ? (
           <Button
             variant="ghost"
             size="icon"
-            className="h-11 w-11 shrink-0"
+            className="h-11 w-11 shrink-0 hidden md:inline-flex"
             onClick={refreshFromTop}
             disabled={isLoading}
           >
